@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+body, html, #root {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+}
+
+body {
+    color: #111111;
+}
+
+.app-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background-color: #E2E8F0;
+}
+
+.background-image-layer {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2574&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.navbar, .hero, .scroll-indicator {
+    z-index: 2;
+}
+
+.navbar {
+    margin-top: 36px;
+    overflow: visible;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #111111;
+    letter-spacing: -0.02em;
+}
+
+.badge,
+.primary-btn,
+.secondary-btn,
+.scroll-indicator,
+.exact-main-navbar-login-pill {
+    overflow: visible;
+}
+
+.glass-link,
+.glass-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    border-radius: inherit;
+    position: relative;
+    z-index: 2;
+}
+
+.glass-link-dark {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+    letter-spacing: -0.01em;
+}
+
+.glass-link-light {
+    color: #111111;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.glass-label {
+    color: #111111;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.glass-label-scroll {
+    color: rgba(255,255,255,0.96);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.16);
+}
+
+.hero {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    margin-top: 0;
+    padding-top: 8vh;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    max-width: 800px;
+    height: 35vh;
+    background: rgba(255, 255, 255, 0.45);
+    filter: blur(100px);
+    -webkit-filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.badge {
+    margin-bottom: 24px;
+}
+
+.badge .glass-label,
+.primary-btn .glass-link,
+.secondary-btn .glass-link,
+.scroll-indicator .glass-label,
+.exact-main-navbar-login-pill .glass-link {
+    backdrop-filter: saturate(1.08);
+    -webkit-backdrop-filter: saturate(1.08);
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-weight: 600;
+    color: #111111;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #222222;
+    line-height: 1.5;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+}
+
+.hero-bottom-nav-test {
+    width: 100%;
+    margin-top: 56px;
+    margin-bottom: 96px;
+    display: flex;
+    justify-content: center;
+}
+
+.exact-bottom-nav-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.exact-main-navbar-logo-wrap {
+    pointer-events: none;
+}
+
+.exact-main-navbar-logo {
+    flex: 0 0 auto;
+    pointer-events: none;
+}
+
+.exact-main-navbar-login-pill {
+    margin-right: -15px;
+}
+
+.exact-main-navbar-login-pill .glass-link {
+    pointer-events: none;
+}
+
+.floating-liquid-magnifier-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.floating-liquid-magnifier {
+    position: fixed;
+    width: 176px;
+    height: 60px;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    border-radius: 30px;
+    will-change: transform, left, top, box-shadow;
+}
+
+.floating-liquid-magnifier.is-dragging {
+    cursor: grabbing;
+}
+
+.floating-liquid-magnifier__shell {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .hero h1 { font-size: 64px; }
+}
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 16px; margin-bottom: 32px; }
+    .actions { flex-direction: column; gap: 12px; }
+}

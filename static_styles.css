@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Updated working Unsplash URL for a visually stunning alpine background */
+    background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2574&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: auto; /* Fallback for mobile if height exceeds */
+    position: relative;
+    background-color: #E2E8F0; /* Fallback color */
+}
+
+/* Subtle overlay if the image is too bright */
+.background-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* This mimics the natural lighting. Top is light/sky, bottom is slightly darker landscape */
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.navbar, .hero, .scroll-indicator {
+    z-index: 1;
+    position: relative;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 6px 6px 6px 24px;
+    margin-top: 36px;
+    width: 680px;
+    max-width: 90%;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #111111;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555555;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.nav-links a.active {
+    color: #111111;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #111111;
+}
+
+.login-btn {
+    background: #111111;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
+}
+
+.login-btn:hover {
+    opacity: 0.8;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    margin-top: 0;
+    padding-top: 8vh;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    max-width: 800px;
+    height: 35vh;
+    background: rgba(255, 255, 255, 0.45);
+    filter: blur(100px); /* Invisible glow to separate text from background */
+    -webkit-filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.badge {
+    background: #FFFFFF;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-weight: 600;
+    color: #111111;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #222222;
+    line-height: 1.5;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+}
+
+.primary-btn {
+    background: #FFFFFF;
+    color: #111111;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.primary-btn:hover {
+    opacity: 0.9;
+}
+
+.secondary-btn {
+    color: #111111;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 16px 24px;
+    transition: opacity 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.secondary-btn:hover {
+    opacity: 0.7;
+}
+
+/* SCROLL */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    background: rgba(0, 0, 0, 0.35); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 900px) {
+    .navbar {
+        width: 90%;
+    }
+    .hero h1 {
+        font-size: 64px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 6px 6px 6px 16px;
+    }
+    .nav-links {
+        display: none; /* Safest fallback without reinventing a hamburger menu design */
+    }
+    .hero h1 {
+        font-size: 48px;
+    }
+    .hero p {
+        font-size: 16px;
+        margin-bottom: 32px;
+    }
+    .actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .primary-btn, .secondary-btn {
+        width: 100%;
+    }
+}
