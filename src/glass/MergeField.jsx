@@ -12,10 +12,9 @@ import './merge.css';
  *
  * The outline is traced from the union's distance field into a vector path
  * and applied as a clip-path on the same frame as the drag, so its edge is
- * crisp at any zoom and never lags or blinks. The rim light is that path,
- * stroked. Only the bend is an image: it is drawn into whichever of two
- * filters is idle and swapped in once decoded, so the glass never shows a
- * half-loaded map.
+ * crisp at any zoom and never lags or blinks. The bend and the rim light
+ * are images, drawn into whichever of two filters is idle and swapped in
+ * once decoded, so the glass never shows a half-loaded map.
  *
  * items: [{ id, w, h, x, y, label, children, onActivate }]
  *        x and y place the item's centre as fractions of the field (0..1).
@@ -114,9 +113,10 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
   const glassRef = useRef(null);
   const rimRef = useRef(null);
   const feDisp = useRef([]);
+  const feSpec = useRef([]);
   const itemRefs = useRef([]);
   const pos = useRef(null);
-  const job = useRef({ busy: false, dirty: false, active: 0, urls: ['', ''] });
+  const job = useRef({ busy: false, dirty: false, active: 0, urls: [[], []] });
   const drag = useRef(null);
   const drawRef = useRef(null);
   const [width, setWidth] = useState(0);
@@ -162,10 +162,10 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
         sdf[y * gw + x] = d;
       }
     }
-    return { sdf, gw, gh };
+    return { sdf, gw, gh, shapes };
   }, [width, height, items, smooth]);
 
-  // The outline, now: a vector clip on every layer and a stroked rim.
+  // The outline, now: a vector clip on every layer and a hairline along it.
   const outline = useCallback(({ sdf, gw, gh }) => {
     const d = tracePath(sdf, gw, gh);
     const clip = `path(evenodd, "${d}")`;
@@ -174,9 +174,12 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
     rimRef.current?.parentNode?.style.setProperty('clip-path', clip);
   }, []);
 
-  // The bend: drawn off screen into the idle filter, swapped in when ready.
+  // The bend and the rim light: drawn off screen into the idle filter and
+  // swapped in once both are decoded. The bend is smooth, so half resolution;
+  // the rim light is a thin bright line, so it is drawn at the screen's own
+  // resolution, but only in the few pixels along the edge.
   const bend = useCallback(
-    ({ sdf, gw, gh }) => {
+    ({ sdf, gw, gh, shapes }) => {
       if (!supportsRefraction) return;
       const j = job.current;
       if (j.busy) {
@@ -185,11 +188,15 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
       }
       j.busy = true;
       const { c } = curve;
+      // Opaque on the glass (a cell past the outline, which the clip trims)
+      // and clear elsewhere: the filter uses the alpha to leave everything
+      // off the glass exactly as it was.
       const disp = new ImageData(gw, gh);
-      new Uint32Array(disp.data.buffer).fill(0xff008080);
+      new Uint32Array(disp.data.buffer).fill(0x00008080);
       for (let y = 1; y < gh - 1; y++) {
         for (let x = 1; x < gw - 1; x++) {
           const p = y * gw + x;
+          if (sdf[p] <= 1 / Q) disp.data[p * 4 + 3] = 255;
           const inside = -sdf[p];
           if (inside < 0 || inside > bezel) continue;
           let nx = sdf[p + 1] - sdf[p - 1];
@@ -204,22 +211,72 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
           disp.data[i + 1] = 128 - ny * amount * 127 * edge;
         }
       }
-      const cv = document.createElement('canvas');
-      cv.width = gw;
-      cv.height = gh;
-      cv.getContext('2d').putImageData(disp, 0, 0);
-      cv.toBlob(async (blob) => {
-        const url = blob ? URL.createObjectURL(blob) : '';
+      // Rim light, as in a glass panel: brightest where the edge faces the
+      // light (from the top left), a soft line just inside the outline.
+      const S = Math.min(2, window.devicePixelRatio || 1);
+      const sw = Math.ceil(width * S);
+      const sh = Math.ceil(height * S);
+      const spec = new ImageData(sw, sh);
+      const light = [Math.cos(Math.PI / 3), -Math.sin(Math.PI / 3)];
+      const step = 1 / Q;
+      for (let y = 1; y < gh - 1; y++) {
+        for (let x = 1; x < gw - 1; x++) {
+          const p = y * gw + x;
+          if (sdf[p] > step || sdf[p] < -3 - step) continue;
+          let nx = sdf[p + 1] - sdf[p - 1];
+          let ny = sdf[p + gw] - sdf[p - gw];
+          const len = Math.hypot(nx, ny) || 1;
+          nx /= len;
+          ny /= len;
+          const facing = Math.abs(nx * light[0] + ny * light[1]);
+          const x0 = Math.floor(x * step * S);
+          const y0 = Math.floor(y * step * S);
+          const x1 = Math.min(sw, Math.floor((x + 1) * step * S));
+          const y1 = Math.min(sh, Math.floor((y + 1) * step * S));
+          for (let sy = y0; sy < y1; sy++) {
+            const py = (sy + 0.5) / S;
+            for (let sx = x0; sx < x1; sx++) {
+              const px = (sx + 0.5) / S;
+              let d = rectSdf(px - shapes[0].x, py - shapes[0].y, shapes[0].hx, shapes[0].hy, shapes[0].r);
+              for (let k = 1; k < shapes.length; k++) {
+                const sh2 = shapes[k];
+                d = smin(d, rectSdf(px - sh2.x, py - sh2.y, sh2.hx, sh2.hy, sh2.r), smooth);
+              }
+              const inside = -d;
+              if (inside < 0 || inside > 3) continue;
+              const t = inside / 1.5;
+              const across = Math.sqrt(Math.max(0, 1 - (1 - t) ** 2));
+              const i = (sy * sw + sx) * 4;
+              spec.data[i] = spec.data[i + 1] = spec.data[i + 2] = 255;
+              spec.data[i + 3] = 255 * (facing * across) ** 1.4;
+            }
+          }
+        }
+      }
+      const toUrl = (img) =>
+        new Promise((resolve) => {
+          const cv = document.createElement('canvas');
+          cv.width = img.width;
+          cv.height = img.height;
+          cv.getContext('2d').putImageData(img, 0, 0);
+          cv.toBlob((b) => resolve(b ? URL.createObjectURL(b) : ''), 'image/png');
+        });
+      const ready = async (u) => {
+        try {
+          const img = new Image();
+          img.src = u;
+          await img.decode();
+        } catch {
+          /* draw it anyway */
+        }
+      };
+      Promise.all([toUrl(disp), toUrl(spec)]).then(async ([dUrl, sUrl]) => {
+        const url = dUrl && sUrl;
         const idle = 1 - j.active;
         if (url) {
-          try {
-            const img = new Image();
-            img.src = url;
-            await img.decode();
-          } catch {
-            /* draw it anyway */
-          }
-          feDisp.current[idle]?.setAttribute('href', url);
+          await Promise.all([ready(dUrl), ready(sUrl)]);
+          feDisp.current[idle]?.setAttribute('href', dUrl);
+          feSpec.current[idle]?.setAttribute('href', sUrl);
         }
         // Two frames for the filter to pick up the decoded map, then swap.
         requestAnimationFrame(() =>
@@ -228,8 +285,8 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
               const f = `url(#${filterIds[idle]})`;
               glassRef.current.style.backdropFilter = f;
               glassRef.current.style.webkitBackdropFilter = f;
-              if (j.urls[idle]) URL.revokeObjectURL(j.urls[idle]);
-              j.urls[idle] = url;
+              for (const u of j.urls[idle]) URL.revokeObjectURL(u);
+              j.urls[idle] = [dUrl, sUrl];
               j.active = idle;
             }
             j.busy = false;
@@ -239,11 +296,11 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
             }
           }),
         );
-      }, 'image/png');
+      });
     },
     // filterIds is derived from useId and stable for this component.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [curve, bezel],
+    [curve, bezel, width, height, smooth],
   );
 
   const draw = useCallback(
@@ -269,7 +326,7 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
 
   useEffect(
     () => () => {
-      job.current.urls.forEach((u) => u && URL.revokeObjectURL(u));
+      job.current.urls.flat().forEach((u) => URL.revokeObjectURL(u));
     },
     [],
   );
@@ -337,7 +394,27 @@ export default function MergeField({ items, height = 300, bezel = 16, smooth = 3
                 result="map"
               />
               <feDisplacementMap in="SourceGraphic" in2="map" scale={scale} xChannelSelector="R" yChannelSelector="G" result="bent" />
-              <feColorMatrix in="bent" type="saturate" values="1.4" />
+              <feColorMatrix in="bent" type="saturate" values="1.4" result="vivid" />
+              <feImage
+                ref={(el) => {
+                  feSpec.current[k] = el;
+                }}
+                x="0"
+                y="0"
+                width={width}
+                height={height}
+                preserveAspectRatio="none"
+                result="spec"
+              />
+              <feComponentTransfer in="spec" result="rim">
+                <feFuncA type="linear" slope="0.85" />
+              </feComponentTransfer>
+              {/* Screen: the rim brightens what's behind it and keeps its hue. */}
+              <feBlend in="rim" in2="vivid" mode="screen" result="lit" />
+              {/* Chrome clips a backdrop filter to the clip-path's box, not its
+                  shape: off the glass, put back the backdrop untouched. */}
+              <feComposite in="lit" in2="map" operator="in" result="glass" />
+              <feComposite in="glass" in2="SourceGraphic" operator="over" />
             </filter>
           ))}
         </svg>

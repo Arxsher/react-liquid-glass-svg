@@ -20,8 +20,8 @@
   pointer-events: none;
   clip-path: inset(50%);
 }
-/* The rim: the outline stroked, clipped to its inside so only the inner
-   half of the line shows, like light caught on the edge. */
+/* A faint hairline along the outline, inside only; the bright rim light
+   comes from the filter. */
 .mf__rim {
   position: absolute;
   inset: 0;
@@ -31,8 +31,8 @@
 }
 .mf__rim path {
   fill: none;
-  stroke: rgb(255 255 255 / 0.5);
-  stroke-width: 2.5;
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 2;
   stroke-linejoin: round;
 }
 /* A soft shadow under the glass (blurred by its parent, so the mask stays crisp). */
