@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Glass from '../glass/Glass.jsx';
-import { CARD_GLASS } from './cardGlass.js';
 import './widgets.css';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const sizeFor = () => (window.innerWidth < 640 ? 92 : 116);
 
-// The draggable circle: a lens you can carry over the whole page, in the
-// same dark, lightly frosted glass as the notification and Now playing
-// cards. It stays on screen while the page scrolls under it.
+// The draggable circle: a clear lens you can carry over the whole page, with
+// a faint ink tint and no frost, so what's under it stays sharp.
+// It stays on screen while the page scrolls under it.
 // It stretches along the way it moves and glides a little when let go.
 export default function FloatingLens() {
   const [size] = useState(sizeFor);
@@ -91,7 +90,7 @@ export default function FloatingLens() {
         place(...keepInside(window.innerWidth * 0.8 - size / 2, window.innerHeight * 0.3));
       }}
     >
-      <Glass {...CARD_GLASS} lens zoom={1.35} shadow={0.7} style={{ width: size, height: size }} />
+      <Glass lens zoom={1.35} frost={0} tint="ink" tintAmount={0.08} strength={0.8} shadow={0.7} style={{ width: size, height: size }} />
     </div>
   );
 }
