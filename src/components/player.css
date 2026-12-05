@@ -1,0 +1,170 @@
+/* The iPhone lock screen's Now Playing platter. */
+.np {
+  width: min(330px, 100%);
+  color: #fff;
+}
+.np__inner {
+  display: block;
+  padding: 18px 20px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.np__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.np__art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 70% 25%, rgb(255 255 255 / 0.6), transparent 30%),
+    radial-gradient(circle at 25% 80%, var(--accent-2), transparent 60%),
+    linear-gradient(135deg, var(--accent), #3a0ca3);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+.np__meta {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.np__meta strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np__meta span {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.np__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.np__scrub {
+  margin-top: 18px;
+}
+.np-bar {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  cursor: pointer;
+  touch-action: none;
+}
+.np-bar:focus-visible {
+  outline-offset: 2px;
+}
+.np-bar__track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.22);
+  transition:
+    height 0.25s var(--ease-spring),
+    background-color 0.2s;
+}
+.np-bar.is-held .np-bar__track {
+  height: 12px;
+  background: rgb(255 255 255 / 0.3);
+}
+.np-bar__fill {
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 0.9);
+  transform-origin: left center;
+}
+.np-bar.is-held .np-bar__fill {
+  background: #fff;
+}
+/* While playing, the fill glides from second to second. */
+.np__scrub.is-playing .np-bar__fill {
+  transition: transform 1s linear;
+}
+.np__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.np__times.is-active {
+  color: #fff;
+}
+
+.np__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 10px 8px 8px;
+}
+.np__ctl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring);
+}
+.np__ctl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  transform: scale(0.5);
+  opacity: 0;
+  transition:
+    transform 0.25s var(--ease-spring),
+    opacity 0.2s;
+}
+.np__ctl:active {
+  transform: scale(0.86);
+}
+.np__ctl:active::before {
+  transform: scale(1);
+  opacity: 1;
+}
+.np__ctl--main {
+  width: 64px;
+  height: 64px;
+}
+
+.np__volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-3);
+}
+.np__volume .np-bar {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np__scrub.is-playing .np-bar__fill,
+  .np-bar__track,
+  .np__ctl,
+  .np__ctl::before {
+    transition: none;
+  }
+}

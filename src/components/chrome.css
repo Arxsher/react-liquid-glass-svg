@@ -1,0 +1,122 @@
+/* Header, hero, how-it-works, footer. */
+
+/* Text on glass: white, with a little shadow so it holds over a bright painting. */
+.on-glass,
+.hero-badge,
+.hero-btn,
+.gt__item {
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* The logo (also used in the footer). */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.logo-mark {
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.35));
+}
+.logo__word {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.logo__word span {
+  margin-left: 1px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Hero, after Shipyard's: the painting at the top, dissolving into the page,
+   the pitch at its foot. */
+.hero {
+  position: relative;
+  padding-bottom: 72px;
+}
+.glyph-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-band {
+  position: relative;
+  height: var(--band);
+  overflow: hidden;
+}
+.hero-copy {
+  position: relative;
+  width: min(940px, 100% - 32px);
+  margin: calc(var(--band) * -0.36) auto 0;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  height: 32px;
+  margin-bottom: 20px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.hero-badge__inner {
+  gap: 8px;
+  padding: 0 14px;
+}
+.hero-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.hero h1 {
+  font-size: clamp(36px, 5.8vw, 68px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  filter: drop-shadow(0 0 14px var(--bg)) drop-shadow(0 0 26px var(--bg));
+}
+.hero-lede {
+  max-width: 820px;
+  margin: 18px auto 28px;
+  color: var(--fg-2);
+  font-size: var(--fs-body);
+  text-shadow: 0 0 10px var(--bg);
+  text-wrap: balance;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-btn {
+  display: inline-flex;
+  height: var(--h-lg);
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero-btn > .lg__content {
+  gap: 8px;
+  padding: 0 22px;
+}
+.hero-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.hero-fallback {
+  margin: 20px auto 0;
+  max-width: 520px;
+  color: #fff;
+  font-size: var(--fs-small);
+}
+.hero-fallback > .lg__content {
+  padding: 10px 16px;
+}
+

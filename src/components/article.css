@@ -1,0 +1,299 @@
+/* The guide, in VP0's journal style: a 728 px column, a 40 px title, a grey
+   20 px lede, 17 px body, 24 px section heads, underlined links, bordered
+   tables. */
+.post {
+  padding-bottom: 40px;
+  scroll-margin-top: 90px;
+}
+.post__col {
+  width: min(728px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.post__crumbs {
+  color: var(--text-3);
+  font-size: var(--fs-body-sm);
+}
+.post__crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.post__crumbs a:hover {
+  color: #fff;
+}
+.post__title {
+  margin-top: 24px;
+  font-size: clamp(32px, 4.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.post__lede {
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: var(--fs-h4);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+.post__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.post__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+}
+.post__avatar .logo-mark {
+  filter: none;
+}
+.post__byline {
+  display: grid;
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+.post__byline strong {
+  color: #f2f2f2;
+  font-weight: 600;
+}
+.post__byline span {
+  color: var(--text-3);
+}
+.post__source {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--r-pill);
+  color: var(--text-3);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.post__source:hover {
+  border-color: rgb(255 255 255 / 0.25);
+  color: #fff;
+}
+.post__source span {
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+
+.post__body {
+  color: #ececee;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+}
+.post__body h2 {
+  margin: 56px 0 14px;
+  color: #fff;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  scroll-margin-top: 100px;
+}
+.post__body p + p {
+  margin-top: 18px;
+}
+.post__body a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 3px;
+}
+.post__body a:hover {
+  text-decoration-color: #fff;
+}
+.post__body code {
+  padding: 1px 6px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--r-xs);
+  background: rgb(255 255 255 / 0.05);
+  font-size: 0.86em;
+}
+.post__inline-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* A code block: a file tab with a copy button over the code, highlighted in
+   the figures' colours. */
+.code {
+  margin: 20px 0;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: #0b0a10;
+}
+.code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--h-md);
+  padding: 0 6px 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-1);
+}
+.code__file {
+  color: var(--text-3);
+  font: 500 var(--fs-caption) var(--mono);
+}
+.code__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: none;
+  color: var(--text-3);
+  font: 500 var(--fs-caption) var(--sans);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.code__copy:hover {
+  background: var(--surface-2);
+  color: #fff;
+}
+.code__body {
+  margin: 0;
+  padding: 16px 20px 18px;
+  overflow-x: auto;
+  color: #e8e6ef;
+  font: 400 var(--fs-small) / 1.75 var(--mono);
+}
+.post__body .code__body code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.tk-key {
+  color: var(--violet-soft);
+}
+.tk-tag {
+  color: #f9a8d4;
+}
+.tk-attr {
+  color: #7dd3fc;
+}
+.tk-str,
+.tk-num {
+  color: #fde68a;
+}
+.tk-pun {
+  color: var(--text-4);
+}
+.tk-com {
+  color: var(--text-4);
+  font-style: italic;
+}
+
+/* The props table: one hairline box, rules between rows only, mono heads. */
+.post__table {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+}
+.post__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-sm);
+}
+.post__table th,
+.post__table td {
+  padding: 13px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.post__table th {
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface-1);
+  color: var(--text-3);
+  font: 500 var(--fs-micro) var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.post__table td {
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.post__table tbody tr:first-child td {
+  border-top: 0;
+}
+.post__table td code {
+  white-space: nowrap;
+}
+.post__table td:first-child code {
+  color: var(--violet-soft);
+}
+.post__table td:nth-child(2) code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+}
+
+/* On a phone the props table becomes a stack: name and default on one line,
+   what it does beneath. */
+@media (max-width: 640px) {
+  .post__table table,
+  .post__table tbody,
+  .post__table tr,
+  .post__table td {
+    display: block;
+  }
+  .post__table {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .post__table thead {
+    display: none;
+  }
+  .post__table tr {
+    padding: 14px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: var(--surface-1);
+  }
+  .post__table tr + tr {
+    margin-top: 10px;
+  }
+  .post__table td {
+    padding: 0;
+    border: 0;
+  }
+  .post__table td:nth-child(1),
+  .post__table td:nth-child(2) {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+  }
+  .post__table td:nth-child(2) code {
+    color: var(--text-3);
+  }
+  .post__table td:nth-child(3) {
+    color: var(--text-2);
+    font-size: var(--fs-body-sm);
+  }
+}

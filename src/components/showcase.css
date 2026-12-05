@@ -1,0 +1,119 @@
+/* Zen-style showcase: pills, then a rounded panel holding the painting. It
+   breaks out of the article column, wider than the text. */
+.showcase {
+  width: min(1180px, 100% - 32px);
+  margin: 56px auto;
+}
+.showcase__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-bottom: 22px;
+}
+.showcase__pill {
+  position: relative;
+  display: inline-flex;
+  height: var(--h-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-3);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.showcase__pill:hover,
+.showcase__pill[aria-selected='true'] {
+  color: #fff;
+}
+.showcase__pill-glass {
+  position: absolute !important;
+  inset: 0;
+  animation: pill-in 0.35s var(--ease-spring);
+}
+@keyframes pill-in {
+  from {
+    transform: scale(0.85);
+  }
+}
+.showcase__pill-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+}
+.showcase__panel {
+  position: relative;
+  height: clamp(440px, 62vh, 600px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 30px 80px -40px rgb(0 0 0 / 0.8);
+}
+.showcase__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px 24px;
+  animation: showcase-in 0.4s var(--ease-spring);
+}
+.showcase__stage.is-top {
+  align-items: flex-start;
+  padding-top: 80px;
+}
+/* Transform only: a fade on a wrapper would blind the glass inside it. */
+@keyframes showcase-in {
+  from {
+    transform: translateY(14px) scale(0.97);
+  }
+}
+.showcase figcaption {
+  margin-top: 14px;
+  color: var(--text-4);
+  font-size: var(--fs-ui);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .showcase__pill {
+    height: 38px;
+    font-size: var(--fs-ui);
+  }
+  .showcase__pill-label {
+    padding: 0 12px;
+  }
+  .showcase__panel {
+    border-radius: var(--r-lg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase__stage {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase__pills {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 4px 16px 8px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+  .showcase__pills::-webkit-scrollbar {
+    display: none;
+  }
+  .showcase__pill {
+    flex: none;
+  }
+}

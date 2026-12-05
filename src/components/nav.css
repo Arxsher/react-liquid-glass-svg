@@ -1,0 +1,170 @@
+/* The navbar, after VP0's: fixed, a 1024 px bar. At the top it's a bare row
+   over the hero; scrolled, a floating liquid glass pill. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding-top: 14px;
+  pointer-events: none;
+}
+.nav__bar {
+  position: relative;
+  width: min(1024px, 100% - 24px);
+  height: 58px;
+  margin-inline: auto;
+  pointer-events: auto;
+}
+.nav__glass {
+  position: absolute !important;
+  inset: 0;
+  transform: scale(0.97);
+  visibility: hidden;
+  transition:
+    transform 0.3s var(--ease-spring),
+    visibility 0s 0.3s;
+}
+.nav.is-scrolled .nav__glass {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.35s var(--ease-spring),
+    visibility 0s;
+}
+/* A quiet glass edge: a faint hairline all round and a slightly brighter
+   line along the top, like light catching the rim. No fill, no glow. */
+.nav__glass .lg__rim {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  background: none;
+}
+.nav.is-scrolled .nav__links a,
+.nav.is-scrolled .nav__brand {
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+.nav__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 8px 0 18px;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+.nav__divider {
+  width: 1px;
+  height: 20px;
+  background: rgb(255 255 255 / 0.22);
+}
+.nav__section {
+  color: var(--text-2);
+  font-size: var(--fs-body-sm);
+}
+
+.nav__links {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  transform: translateX(-50%);
+}
+.nav__links a,
+.nav__soon {
+  color: var(--text-2);
+  font-size: var(--fs-body-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.nav__links a:hover {
+  color: #fff;
+}
+.nav__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+.nav__soon small {
+  padding: 1px 6px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--r-pill);
+  color: var(--text-3);
+  font: 500 var(--fs-micro) var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Over the hero painting the bare row needs a little help to read. */
+.nav:not(.is-scrolled) .nav__brand,
+.nav:not(.is-scrolled) .nav__links {
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+}
+
+.nav__end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav__github {
+  display: inline-flex;
+  width: 150px;
+  height: 40px;
+  color: #fff;
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav__github > .lg__content {
+  gap: 8px;
+  padding: 0 16px;
+}
+.nav__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-2);
+  transition: color 0.15s, background-color 0.15s;
+}
+.nav__icon:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .nav__section,
+  .nav__divider,
+  .logo__word {
+    display: none;
+  }
+  .nav__github {
+    width: 42px;
+  }
+  .nav__github span {
+    display: none;
+  }
+  .nav__github > .lg__content {
+    padding: 0 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__glass,
+  .nav.is-scrolled .nav__glass {
+    transition: none;
+  }
+}

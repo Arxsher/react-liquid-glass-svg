@@ -1,0 +1,178 @@
+/* iOS 26, dark appearance. */
+.ios-screen {
+  display: grid;
+  gap: 18px;
+  width: min(420px, 100%);
+}
+.ios-section__header {
+  margin: 0 0 7px 18px;
+  color: rgb(235 235 245 / 0.6);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+  text-transform: uppercase;
+}
+.ios-section__footer {
+  margin: 7px 18px 0;
+  color: rgb(235 235 245 / 0.6);
+  font-size: 13px;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+.ios-group {
+  width: 100%;
+}
+.ios-group__inner {
+  display: block;
+  padding: 0 16px;
+}
+
+.ios-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+/* Inset separators, from the text to the edge, as iOS draws them. */
+.ios-row + .ios-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 44px;
+  right: -16px;
+  height: 0.5px;
+  background: rgb(84 84 88 / 0.65);
+}
+.ios-row__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #fff;
+}
+.ios-row__title {
+  flex: 1;
+}
+.ios-row--slider {
+  gap: 12px;
+  color: rgb(235 235 245 / 0.6);
+}
+.ios-word {
+  font-size: 13px;
+}
+
+/* Switch: a 64 × 28 capsule track, a 39 × 24 capsule knob. */
+.ios-switch {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(120 120 128 / 0.36);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  touch-action: manipulation;
+}
+.ios-switch.is-on {
+  background: #30d158;
+}
+.ios-switch .ios-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.35s var(--ease-spring);
+}
+.ios-switch.is-on .ios-knob {
+  transform: translateX(21px);
+}
+
+/* The knob: a white capsule over a glass lens. Held, it swells and clears. */
+.ios-knob {
+  position: relative;
+  display: block;
+  width: 39px;
+  height: 24px;
+}
+.ios-knob__glass {
+  position: absolute !important;
+  inset: 0;
+  display: block;
+}
+.ios-knob__solid {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 0.15),
+    0 3px 1px rgb(0 0 0 / 0.06);
+  transition: opacity 0.2s ease;
+}
+.ios-knob > * {
+  transition: transform 0.35s var(--ease-spring);
+}
+.ios-knob.is-held .ios-knob__solid {
+  opacity: 0;
+}
+.ios-knob.is-held > * {
+  transform: scale(1.5, 1.7);
+}
+
+/* Slider: a 6 px track, a blue fill, the same capsule knob. */
+.ios-slider {
+  position: relative;
+  flex: 1;
+  height: 32px;
+}
+.ios-slider__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  margin-top: -3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(120 120 128 / 0.36);
+}
+.ios-slider__fill {
+  width: calc(var(--p) * 100%);
+  height: 100%;
+  background: #0a84ff;
+}
+.ios-slider__thumb {
+  position: absolute;
+  top: 4px;
+  left: calc(var(--p) * (100% - 39px));
+  pointer-events: none;
+}
+.ios-slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.ios-slider:has(input:focus-visible) .ios-slider__track {
+  outline: 2px solid #0a84ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-switch .ios-knob,
+  .ios-knob > *,
+  .ios-knob__solid {
+    transition: none;
+  }
+}

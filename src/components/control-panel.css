@@ -1,0 +1,268 @@
+/* The Glass controls: a launcher pill and a dark glass inspector above it. */
+.cp-launcher {
+  position: fixed !important;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  height: var(--h-lg);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+.cp-launcher > .lg__content {
+  gap: 8px;
+  padding: 0 18px 0 14px;
+}
+
+.cp-pop {
+  position: fixed;
+  right: 18px;
+  bottom: 76px;
+  z-index: 60;
+  width: 320px;
+  /* Closing is quick and plain; opening springs. No blur on this glass, so
+     each animation frame is one cheap pass. */
+  transform: translateY(12px) scale(0.9);
+  transform-origin: bottom right;
+  visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 0.16s cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s 0.16s;
+}
+.cp-pop.is-open {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.32s var(--ease-spring),
+    visibility 0s;
+}
+.cp-panel {
+  width: 100%;
+  height: min(640px, calc(100svh - 110px));
+}
+.cp-panel__content {
+  display: block;
+  overflow: hidden;
+}
+.cp-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 16px;
+  color: #fff;
+  font-size: var(--fs-small);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+
+.cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cp-head h2 {
+  font-size: var(--fs-body-sm);
+}
+.cp-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  cursor: pointer;
+}
+.cp-icon-btn:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.cp-group {
+  margin: 18px 0 8px;
+  color: var(--text-3);
+  font: 600 var(--fs-micro) var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cp-chips,
+.cp-scenes,
+.cp-tints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cp-chip,
+.cp-scene,
+.cp-seg button,
+.cp-btn {
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--r-sm);
+  background: rgb(255 255 255 / 0.06);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.cp-chip:hover,
+.cp-scene:hover,
+.cp-seg button:hover,
+.cp-btn:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.cp-chip[aria-pressed='true'],
+.cp-scene[aria-pressed='true'],
+.cp-seg button[aria-checked='true'] {
+  border-color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 30%, transparent);
+}
+.cp-scenes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cp-scene {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-sm);
+  padding-left: 6px;
+}
+.cp-scene__swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-xs);
+}
+
+.cp-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 4px;
+  margin-bottom: 10px;
+}
+.cp-range__value {
+  color: var(--text-2);
+  font: 500 var(--fs-caption) var(--mono);
+}
+.cp-range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+.cp-range input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--violet) var(--pct), rgb(255 255 255 / 0.18) var(--pct));
+}
+.cp-range input::-moz-range-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--violet) var(--pct), rgb(255 255 255 / 0.18) var(--pct));
+}
+.cp-range input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  appearance: none;
+}
+.cp-range input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.cp-hint {
+  margin: -4px 0 10px;
+  color: var(--text-3);
+  font: 500 var(--fs-micro) var(--mono);
+}
+
+.cp-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.cp-seg button {
+  padding: 0 4px;
+}
+
+.cp-tint {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+.cp-tint[aria-pressed='true'] {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--violet);
+}
+.cp-tint--custom {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(#ff4d8d, #ffb703, #2de2a6, #38bdf8, #8b5cf6, #ff4d8d);
+}
+.cp-tint--custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cp-foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.cp-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--h-sm);
+}
+.cp-btn--primary {
+  border-color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 45%, transparent);
+}
+
+@media (max-width: 600px) {
+  .cp-launcher__label {
+    display: none;
+  }
+  .cp-launcher > .lg__content {
+    padding: 0;
+  }
+  .cp-launcher {
+    width: 46px;
+  }
+  .cp-pop {
+    right: 8px;
+    left: 8px;
+    bottom: 72px;
+    width: auto;
+  }
+  .cp-panel {
+    height: 68svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-pop {
+    transition: none;
+  }
+}

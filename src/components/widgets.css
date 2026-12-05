@@ -1,0 +1,493 @@
+/* The glass widgets. Text on glass is white with a small shadow (.on-glass in chrome.css). */
+.on-glass {
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+button.lg,
+a.lg,
+kbd.lg,
+span.lg {
+  display: inline-block;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* GlassTabs: a track, a thumb under the selected option, the labels on top. */
+.gt {
+  display: inline-block;
+  max-width: 100%;
+}
+.gt__content {
+  padding: 4px;
+}
+.gt__track {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+.gt__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.45s var(--ease-spring);
+}
+.gt__thumb--held {
+  cursor: grabbing;
+}
+.gt__thumb--moving > .lg {
+  animation: gt-stretch 0.45s ease-out;
+}
+@keyframes gt-stretch {
+  35% {
+    transform: scale(1.18, 0.86);
+  }
+}
+.gt__thumb > .lg {
+  transition: transform 0.3s var(--ease-spring);
+}
+/* Held, the lens swells out of the bar. */
+.gt__thumb--held > .lg {
+  transform: scale(1.18, 1.38);
+}
+.gt__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.gt__item:hover,
+.gt__item.is-selected {
+  color: #fff;
+}
+.gt__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+@media (max-width: 600px) {
+  .scene-tabs .gt__item {
+    padding: 0 11px;
+    font-size: var(--fs-small);
+  }
+  .scene-tabs .gt__dot {
+    display: none;
+  }
+}
+
+/* The floating lens */
+.lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.lens:active {
+  cursor: grabbing;
+}
+.lens:focus-visible {
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+/* Menu */
+.menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.menu__button {
+  height: var(--h-md);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+.menu__button > .lg__content {
+  gap: 6px;
+  padding: 0 14px 0 18px;
+}
+.menu__status {
+  color: var(--text-2);
+  font: 500 var(--fs-micro) var(--mono);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+.menu__pop {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  z-index: 20;
+  width: 224px;
+  margin-left: -112px;
+  transform: scale(0.6) translateY(-12px);
+  transform-origin: top center;
+  visibility: hidden;
+  transition:
+    transform 0.25s var(--ease-spring),
+    visibility 0s 0.25s;
+}
+.menu__pop.is-open {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.35s var(--ease-spring),
+    visibility 0s;
+}
+.menu__content {
+  display: block;
+  padding: 6px;
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: #fff;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  text-align: left;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.menu__item:hover,
+.menu__item:focus-visible {
+  outline: none;
+  background: rgb(255 255 255 / 0.16);
+}
+.menu__item.is-danger {
+  color: #ff8fab;
+}
+.menu__check {
+  margin-left: auto;
+  color: var(--violet-soft);
+}
+.menu__sep {
+  height: 1px;
+  margin: 5px 8px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* Search */
+.search {
+  position: relative;
+  width: min(560px, 100%);
+}
+/* Like Apple's glass: no focus ring. Focused, the field swells a little with
+   a spring and its rim catches more light; blurred, it settles back. */
+.search__field {
+  height: var(--h-lg);
+  transition: transform 0.45s var(--ease-spring);
+}
+.search__field.is-focused {
+  transform: scale(1.045);
+}
+.search__field.is-focused .lg__rim {
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+    inset 0 1px 1px rgb(255 255 255 / 0.45),
+    inset 0 0 18px rgb(255 255 255 / 0.08);
+}
+.search__field .search__kbd {
+  transition: transform 0.3s var(--ease-spring), visibility 0s;
+}
+.search__field.is-focused .search__kbd {
+  transform: scale(0);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s 0.2s;
+}
+.search__inner {
+  gap: 10px;
+  padding: 0 10px 0 18px;
+}
+.search__inner input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 500 var(--fs-body-sm) var(--sans);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  outline: none;
+}
+.search__inner input {
+  caret-color: #fff;
+}
+.search__inner input:focus,
+.search__inner input:focus-visible {
+  outline: none;
+}
+.search__inner input::placeholder {
+  color: var(--text-2);
+}
+.search__inner input::-webkit-search-cancel-button {
+  display: none;
+}
+.search__kbd {
+  height: 26px;
+  font: 600 var(--fs-micro) var(--mono);
+}
+.search__kbd > .lg__content {
+  padding: 0 7px;
+}
+.search__pop {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  transform: scale(0.9) translateY(-8px);
+  transform-origin: top center;
+  visibility: hidden;
+  transition:
+    transform 0.2s var(--ease-spring),
+    visibility 0s 0.2s;
+}
+.search__pop.is-open {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.3s var(--ease-spring),
+    visibility 0s;
+}
+.search__list-inner {
+  display: block;
+  padding: 6px;
+}
+.search__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search__list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  cursor: pointer;
+}
+.search__list li.is-active {
+  background: rgb(255 255 255 / 0.16);
+}
+.search__kind {
+  color: var(--text-2);
+  font: 500 var(--fs-micro) var(--mono);
+}
+
+/* Notifications */
+.notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(330px, 100%);
+}
+.notes__send {
+  height: var(--h-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.notes__send > .lg__content {
+  gap: 6px;
+  padding: 0 14px;
+}
+.notes__stack {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-height: 150px;
+}
+.note {
+  touch-action: pan-y;
+  cursor: grab;
+  transition: transform 0.35s var(--ease-spring);
+  animation: note-in 0.5s var(--ease-spring);
+}
+@keyframes note-in {
+  from {
+    transform: translateY(-24px) scale(0.92);
+  }
+}
+.note__card {
+  width: 100%;
+}
+.note__inner {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.note__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  color: #fff;
+}
+.note__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+.note__head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font-size: var(--fs-micro);
+}
+.note__head strong {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.note__title {
+  font-weight: 600;
+}
+.note__body {
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt__thumb,
+  .note,
+  .menu__pop,
+  .search__pop,
+  .search__field {
+    transition: none;
+    animation: none;
+  }
+  .gt__thumb--moving > .lg {
+    animation: none;
+  }
+}
+
+/* Navbar and buttons demos */
+.demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.demo-nav__brand,
+.demo-nav__cta {
+  display: inline-flex;
+  height: var(--h-md);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.demo-nav__brand > .lg__content,
+.demo-nav__cta > .lg__content {
+  gap: 8px;
+  padding: 0 16px 0 12px;
+}
+.demo-nav__cta > .lg__content {
+  padding: 0 18px;
+}
+.demo-buttons {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+.demo-buttons__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.demo-btn {
+  height: var(--h-lg);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+}
+.demo-btn > .lg__content {
+  padding: 0 22px;
+}
+.demo-round {
+  width: 48px;
+  height: 48px;
+}
+.demo-round--big {
+  width: 60px;
+  height: 60px;
+}
+.demo-chip {
+  height: var(--h-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.demo-chip > .lg__content {
+  padding: 0 14px;
+}
+
+/* Merge demo */
+.demo-merge {
+  width: min(640px, 100%);
+}
+.demo-merge__hint {
+  margin-top: 4px;
+  color: var(--text-2);
+  font: 500 var(--fs-caption) var(--mono);
+  text-align: center;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+.demo-heart {
+  display: grid;
+  transition: color 0.2s, transform 0.3s var(--ease-spring);
+}
+.demo-heart.is-on {
+  color: #ff5d8f;
+  transform: scale(1.15);
+}
+.demo-heart.is-on svg path {
+  fill: currentColor;
+}

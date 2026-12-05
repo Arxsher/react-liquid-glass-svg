@@ -1,0 +1,94 @@
+/* The layers of a glass surface, bottom to top: what's behind, bent and lit
+   (backdrop); a wash of colour (tint); a hairline and soft inner light (rim);
+   then the content. No border on .lg itself: its size is the map's size. */
+
+.lg {
+  position: relative;
+  z-index: 0; /* own stacking context for the layers; not a backdrop root, unlike opacity or filter */
+  box-shadow:
+    0 calc(10px * var(--lg-shadow, 0.5)) calc(30px * var(--lg-shadow, 0.5)) rgb(0 0 0 / calc(0.32 * var(--lg-shadow, 0.5))),
+    0 1px 2px rgb(0 0 0 / calc(0.18 * var(--lg-shadow, 0.5)));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lg__backdrop,
+.lg__tint,
+.lg__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lg__backdrop {
+  z-index: 0;
+}
+
+.lg__tint {
+  z-index: 1;
+}
+
+/* With refraction the SVG filter draws the rim; this adds the hairline and a
+   breath of light from above that real glass shows inside its edge. */
+.lg__rim {
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / calc(0.22 * var(--lg-rim, 0.7))),
+    inset 0 1px 1px rgb(255 255 255 / calc(0.28 * var(--lg-rim, 0.7))),
+    inset 0 -1px 1px rgb(255 255 255 / calc(0.08 * var(--lg-rim, 0.7)));
+}
+
+/* Without refraction (Safari, Firefox) the CSS rim does all of it. */
+.lg__rim--css {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.3 * var(--lg-rim, 0.7))),
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / calc(0.6 * var(--lg-rim, 0.7))),
+    inset -1px -1px 1px -0.5px rgb(255 255 255 / calc(0.3 * var(--lg-rim, 0.7))),
+    inset 0 0 18px rgb(255 255 255 / calc(0.08 * var(--lg-rim, 0.7)));
+}
+
+.lg__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.lg--interactive {
+  cursor: pointer;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+.lg--interactive:hover {
+  transform: scale(1.035);
+}
+.lg--interactive:active {
+  transform: scale(1.07);
+  transition-duration: 0.12s;
+}
+.lg--interactive:hover .lg__rim {
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / calc(0.32 * var(--lg-rim, 0.7))),
+    inset 0 1px 1px rgb(255 255 255 / calc(0.4 * var(--lg-rim, 0.7))),
+    inset 0 0 14px rgb(255 255 255 / calc(0.1 * var(--lg-rim, 0.7)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg--interactive,
+  .lg--interactive:hover,
+  .lg--interactive:active {
+    transform: none;
+    transition: none;
+  }
+}
