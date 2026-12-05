@@ -5,7 +5,7 @@
 **Real glass refraction in the browser, built with React and SVG filters.**
 No WebGL. No canvas render loop. No images of glass.
 
-[**Live demo**](https://arxsher.github.io/react-liquid-glass-svg/) ·
+[**Live demo**](https://arxsher.vercel.app/) ·
 [How it works](#how-it-works) ·
 [Usage](#usage) ·
 [Credits](#credits)
