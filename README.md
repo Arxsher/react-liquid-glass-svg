@@ -22,7 +22,6 @@ CSS can't move pixels. But `backdrop-filter` also accepts `url(#filter)`, and SV
 - **Physically based refraction**: 128 samples of Snell's law across the rim, for convex, squircle, concave and lip profiles
 - **Rim light** from a specular map, with optional chromatic colour on the edge
 - **Lens mode** that magnifies what's behind it
-- **Merging glass**: shapes that melt into each other as you drag them, like iOS 26 controls
 - **A settings provider**, so every piece of glass on a page can be themed at once, plus a live control panel to tune it
 - **A lite mode** for big surfaces that stay on screen, such as a navbar, so scrolling stays smooth
 

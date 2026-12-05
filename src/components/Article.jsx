@@ -64,7 +64,7 @@ export default function Article() {
 
       <Showcase
         id="components"
-        items={['navbar', 'buttons', 'merge', 'switches', 'sliders', 'player', 'notifications']}
+        items={['navbar', 'buttons', 'switches', 'sliders', 'player', 'notifications']}
         position={0.5}
         caption="Every piece is live. Drag the tab thumb, flip a switch, scrub the player."
       />
