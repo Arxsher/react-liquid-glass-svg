@@ -47,7 +47,7 @@ body {
     z-index: 1;
 }
 
-.navbar, .hero, .scroll-indicator {
+.navbar, .hero, .credit-pill {
     z-index: 2;
 }
 
@@ -69,7 +69,7 @@ body {
 .badge,
 .primary-btn,
 .secondary-btn,
-.scroll-indicator,
+.credit-pill,
 .exact-main-navbar-login-pill {
     overflow: visible;
 }
@@ -85,6 +85,19 @@ body {
     border-radius: inherit;
     position: relative;
     z-index: 2;
+}
+
+button.glass-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.glass-link:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 3px;
 }
 
 .glass-link-dark {
@@ -109,7 +122,7 @@ body {
     letter-spacing: -0.01em;
 }
 
-.glass-label-scroll {
+.glass-label-credit {
     color: rgba(255,255,255,0.96);
     font-size: 11px;
     font-weight: 600;
@@ -157,10 +170,23 @@ body {
 .badge .glass-label,
 .primary-btn .glass-link,
 .secondary-btn .glass-link,
-.scroll-indicator .glass-label,
+.credit-pill .glass-label,
 .exact-main-navbar-login-pill .glass-link {
     backdrop-filter: saturate(1.08);
     -webkit-backdrop-filter: saturate(1.08);
+}
+
+.hero-copy {
+    animation: hero-copy-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes hero-copy-in {
+    from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy { animation: none; }
 }
 
 .hero h1 {
@@ -180,6 +206,18 @@ body {
     margin-bottom: 40px;
 }
 
+.hero code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 0.5px solid rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
 .actions {
     display: flex;
     align-items: center;
@@ -187,7 +225,7 @@ body {
     justify-content: center;
 }
 
-.scroll-indicator {
+.credit-pill {
     position: absolute;
     bottom: 40px;
 }
@@ -217,6 +255,13 @@ body {
 
 .exact-main-navbar-login-pill {
     margin-right: -15px;
+}
+
+.exact-main-navbar-github-link {
+    display: block;
+    pointer-events: auto;
+    text-decoration: none;
+    border-radius: 25px;
 }
 
 .exact-main-navbar-login-pill .glass-link {

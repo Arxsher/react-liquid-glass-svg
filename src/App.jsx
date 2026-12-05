@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import MainNavbar from './components/MainNavbar';
 import LiquidGlassSurface from './components/LiquidGlassSurface';
 import FloatingLiquidMagnifier from './components/FloatingLiquidMagnifier';
+import { REPO_URL, AUTHOR_URL, sections } from './content';
 import './index.css';
 
 const glassPresets = {
   badge: {
-    width: 208,
+    width: 248,
     height: 38,
     radius: 19,
     bezelWidth: 8,
@@ -59,8 +60,8 @@ const glassPresets = {
     border: '0.5px solid rgba(255,255,255,0.22)',
     contentStyle: { display: 'flex', alignItems: 'center', justifyContent: 'center' },
   },
-  scrollIndicator: {
-    width: 126,
+  creditPill: {
+    width: 176,
     height: 38,
     radius: 19,
     bezelWidth: 8,
@@ -80,35 +81,48 @@ const glassPresets = {
 };
 
 function App() {
+  const [activeId, setActiveId] = useState(sections[0].id);
+  const activeIndex = sections.findIndex((s) => s.id === activeId);
+  const section = sections[activeIndex];
+  const goNext = () => setActiveId(sections[(activeIndex + 1) % sections.length].id);
+
   return (
     <div className="app-container">
       <div className="background-image-layer"></div>
       <div className="background-overlay"></div>
 
-      <MainNavbar />
+      <MainNavbar items={sections} activeId={activeId} onChange={setActiveId} />
       <FloatingLiquidMagnifier />
 
       <main className="hero">
         <LiquidGlassSurface className="badge" {...glassPresets.badge}>
-          <div className="glass-label">We just raised 20M🚀</div>
+          <div className="glass-label">{section.badge}</div>
         </LiquidGlassSurface>
 
-        <h1>Design with ease.</h1>
-        <p>Design smarter with AI that understands you.<br />So you can take a breath.</p>
+        <div className="hero-copy" key={section.id}>
+          <h1>{section.title}</h1>
+          <p>{section.body}</p>
+        </div>
 
         <div className="actions">
           <LiquidGlassSurface className="primary-btn" {...glassPresets.primaryButton}>
-            <a href="#" className="glass-link glass-link-dark">Get Started →</a>
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="glass-link glass-link-dark">
+              View on GitHub →
+            </a>
           </LiquidGlassSurface>
 
           <LiquidGlassSurface className="secondary-btn" {...glassPresets.secondaryButton}>
-            <a href="#" className="glass-link glass-link-light">Watch Demo</a>
+            <button type="button" onClick={goNext} className="glass-link glass-link-light">
+              {section.next}
+            </button>
           </LiquidGlassSurface>
         </div>
       </main>
 
-      <LiquidGlassSurface className="scroll-indicator" {...glassPresets.scrollIndicator}>
-        <div className="glass-label glass-label-scroll">SCROLL ↓</div>
+      <LiquidGlassSurface className="credit-pill" {...glassPresets.creditPill}>
+        <a href={AUTHOR_URL} target="_blank" rel="noreferrer" className="glass-label glass-label-credit">
+          Built by Arxsher
+        </a>
       </LiquidGlassSurface>
     </div>
   );
